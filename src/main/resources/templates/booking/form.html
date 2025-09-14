@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add New Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #f9d949; /* A vibrant gold/yellow */
+            --background-color: #1a1a1a;
+            --card-background: rgba(35, 35, 35, 0.7);
+            --text-color: #f4f4f4;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --error-color: #ff4d4d;
+            --error-background: rgba(255, 77, 77, 0.1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-background);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .error-message {
+            background-color: var(--error-background);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 30px #2a2a2a inset !important;
+            -webkit-text-fill-color: var(--text-color) !important;
+        }
+
+        /* Makes the date picker icon visible on dark background */
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(249, 217, 73, 0.3);
+        }
+
+        .form-actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            flex-grow: 1; /* Makes buttons take available space */
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #1a1a1a;
+        }
+
+        .btn-primary:hover {
+            background-color: #e0c030;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(249, 217, 73, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-color);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 2rem;
+            }
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1 class="page-title">Create New Booking</h1>
+
+    <div th:if="${error}" class="error-message">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form th:action="@{/bookings}" th:object="${booking}" method="post">
+
+        <div class="form-group">
+            <label for="customer">Customer:</label>
+            <select id="customer" th:field="*{customer.id}" class="form-control" required>
+                <option value="">-- Select a Customer --</option>
+                <option th:each="cust : ${customers}" th:value="${cust.id}" th:text="${cust.name}"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="car">Car Model:</label>
+            <select id="car" th:field="*{car.id}" class="form-control" required>
+                <option value="">-- Select a Car --</option>
+                <option th:each="car : ${cars}" th:value="${car.id}" th:text="${car.model}"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="startDate">Start Date:</label>
+            <input id="startDate" type="date" th:field="*{startDate}" class="form-control" required/>
+        </div>
+
+        <div class="form-group">
+            <label for="endDate">End Date:</label>
+            <input id="endDate" type="date" th:field="*{endDate}" class="form-control" required/>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/bookings}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create Booking</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

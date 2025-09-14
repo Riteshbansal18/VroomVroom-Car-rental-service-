@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Car Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #f9d949;
+            --background-color: #1a1a1a;
+            --card-background: rgba(35, 35, 35, 0.7);
+            --text-color: #f4f4f4;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .details-container {
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .details-card {
+            background: var(--card-background);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            animation: fadeIn 1s ease-out;
+            text-align: left;
+        }
+
+        .car-header .brand {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.25rem;
+        }
+
+        .car-header .model {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 2rem 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            background-color: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .detail-item .label {
+            display: block;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item .value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        /* Read-only Toggle Switch */
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .toggle-switch input[type="checkbox"] {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #444;
+            outline: none;
+            border-radius: 20px;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .toggle-switch input[type="checkbox"]::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            position: absolute;
+            top: 3px;
+            left: 4px;
+        }
+        .toggle-switch input[type="checkbox"]:checked {
+            background: var(--primary-color);
+        }
+        .toggle-switch input[type="checkbox"]:checked::before {
+            left: 22px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2.5rem;
+            color: var(--text-color);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="details-container">
+    <div class="details-card">
+        <div class="car-header">
+            <h2 class="brand" th:text="${car.brand}">Brand</h2>
+            <h1 class="model" th:text="${car.model}">Model</h1>
+        </div>
+
+        <hr>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="label">ID</span>
+                <span class="value" th:text="${car.id}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Base Price / Day</span>
+                <span class="value" th:text="${'₹' + #numbers.formatDecimal(car.basePricePerDay, 1, 'COMMA', 2, 'POINT')}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Total Quantity</span>
+                <span class="value" th:text="${car.totalQuantity}"></span>
+            </div>
+            <div class="detail-item">
+                <div class="toggle-switch">
+                    <span class="label" style="margin-bottom: 0;">Available</span>
+                    <input type="checkbox" th:checked="${car.available}" disabled />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a th:href="@{/cars}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Car List
+    </a>
+</div>
+
+</body>
+</html>

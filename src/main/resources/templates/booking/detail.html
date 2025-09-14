@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Booking Detail</title></head>
+<body>
+<h1>Booking Details</h1>
+<p>ID: <span th:text="${booking.id}"></span></p>
+<p>Customer: <span th:text="${booking.customer.name}"></span></p>
+<p>Car: <span th:text="${booking.car.model}"></span></p>
+<p>Start Date: <span th:text="${booking.startDate}"></span></p>
+<p>End Date: <span th:text="${booking.endDate}"></span></p>
+<p>Status: <span th:text="${booking.status}"></span></p>
+<p>Total Price: <span th:text="${booking.totalPrice}"></span></p>
+<a th:href="@{/bookings}">Back to Booking List</a>
+</body>
+</html>

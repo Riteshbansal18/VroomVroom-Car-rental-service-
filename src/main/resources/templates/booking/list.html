@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bookings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #f9d949; /* A vibrant gold/yellow */
+            --background-color: #1a1a1a;
+            --card-background: rgba(35, 35, 35, 0.7);
+            --text-color: #f4f4f4;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --error-color: #ff4d4d;
+            --error-background: rgba(255, 77, 77, 0.1);
+            --hover-color: rgba(255, 255, 255, 0.05);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* To stack container and home link */
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--card-background);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .page-title .highlight {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #1a1a1a;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: #e0c030;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(249, 217, 73, 0.2);
+        }
+
+        .error-message {
+            background-color: var(--error-background);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .table-wrapper {
+            overflow-x: auto; /* Enables horizontal scrolling on small screens */
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            vertical-align: middle;
+            white-space: nowrap; /* Prevents text wrapping */
+        }
+
+        .data-table thead th {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .data-table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: var(--hover-color);
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .action-links a {
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 0.75rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .action-links a:hover {
+            opacity: 0.8;
+        }
+
+        .view-link { color: var(--primary-color); }
+        .delete-link { color: var(--error-color); }
+
+        .home-link {
+            margin-top: 2rem;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .home-link:hover {
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            .page-header { flex-direction: column; align-items: stretch; }
+            .page-title { font-size: 2rem; text-align: center; }
+            .btn-primary { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Booking <span class="highlight">List</span></h1>
+        <a th:href="@{/bookings/new}" class="btn btn-primary">Add New Booking</a>
+    </div>
+
+    <div th:if="${error}" class="error-message">
+        <p style="color: inherit;" th:text="${error}"></p>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Car</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="booking : ${bookings}">
+                <td th:text="${booking.id}"></td>
+                <td th:text="${booking.customer.name}"></td>
+                <td th:text="${booking.car.model}"></td>
+                <td th:text="${booking.startDate}"></td>
+                <td th:text="${booking.endDate}"></td>
+                <td th:text="${booking.status}"></td>
+                <td>
+                    <div class="action-links">
+                        <a th:href="@{/bookings/{id}(id=${booking.id})}" class="view-link">View</a>
+                        <a th:href="@{/bookings/delete/{id}(id=${booking.id})}"
+                           onclick="return confirm('Are you sure you want to delete this booking?');" class="delete-link">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<a th:href="@{/}" class="home-link">Back to Home</a>
+
+</body>
+</html>
